@@ -1,0 +1,51 @@
+import pandas as pd
+import numpy as np       
+import statistics
+import random
+df = pd.DataFrame({
+    "Name": ["Ali", "Leyla", "Emin", "Aysel"],
+    "Math": [80, 85, 60, 90],
+    "Physics": [70, 90, 75, 95]
+})                                                          # full review: numpy
+df["Group"] = ["A", "A", "B", "B"]                                      #statistics
+                                                                        #pandas
+high_avg = df[df[["Math", "Physics"]].mean(axis=1) > 80]                #random
+print("1. ", high_avg)
+
+scores = np.array([50, 60, 70, 80, 90, 100])
+z_scores = (scores - np.mean(scores)) / np.std(scores)
+outliers = scores[np.abs(z_scores) > 1.5]
+print("2. " , outliers)
+
+median_per_group = df.groupby("Group")["Math"].median()
+print("3.", median_per_group)
+
+df["Result"] = df["Math"].apply(lambda x: "Pass" if x >= 70 else "Fail")
+
+all_scores = df[["Math", "Physics"]].to_numpy()
+print("5.", np.mean(all_scores))
+
+random_scores = [random.randint(50, 100) for _ in range(10)]
+print("6.", random_scores)
+
+df["Average"] = df[["Math", "Physics"]].mean(axis=1)
+top2 = df.sort_values(by="Average", ascending=False).head(2)
+print("7", top2)
+
+high_math = df[df["Math"] > 70]
+avg_per_group = high_math.groupby("Group")["Physics"].mean()
+print("8.", avg_per_group)
+
+physics_scores = df["Physics"].tolist()
+print("9.", statistics.variance(physics_scores))
+
+print(f"10. Max fərq: {np.max(all_scores) - np.min(all_scores)}")
+
+df["Math_Z"] = df["Math"].apply(lambda x: (x - df["Math"].mean()) / df["Math"].std())
+
+mean_math = df["Math"].mean()
+std_math = df["Math"].std()
+df_outliers = df[df["Math"] > mean_math + 1.5 * std_math]
+print("12.", df_outliers)
+
+print("13. Statiatics overview:", df[["Math", "Physics"]].describe())
